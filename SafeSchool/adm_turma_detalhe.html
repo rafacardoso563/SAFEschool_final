@@ -1,0 +1,91 @@
+
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADM - Detalhe da Turma</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Belleza&display=swap');
+    </style>
+</head>
+<body class="body-feed"> 
+
+  
+    <header class="cabecalho">
+        <h1 id="Nome">SAFEschool</h1>
+        <div class="header-login">
+            <a href="#" onclick="logout()">Sair</a>
+        </div>
+    </header>
+
+    
+    <main class="page-container" style="padding-top: 120px;">
+        <div class="page-header">
+            
+            <h2 id="page-title">Carregando...</h2>
+            
+            <div class="header-buttons">
+               
+                <a href="adm_turmas.html" class="back-button">‹ Voltar</a>
+              
+                <button class="quiz-button" onclick="abrirModalAluno()">+ Cadastrar Aluno</button>
+            </div>
+        </div>
+        
+        <p id="loading-alunos">Carregando lista de alunos...</p>
+
+      
+        <div id="student-list-container">
+            <!-- Exemplo de como vai ficar:
+            <table class="student-table">
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Email</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Nome do Aluno</td>
+                        <td>aluno@email.com</td>
+                        <td>
+                            <button class="btn-delete">Excluir</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            -->
+        </div>
+    </main>
+
+   
+    <div class="modal-overlay" id="student-modal">
+        <div class="modal-content">
+            <h3>Cadastrar Novo Aluno</h3>
+            
+            <p id="modal-erro-aluno" class="modal-error"></p>
+
+            <div class="input-group" style="margin-top: 20px;">
+                <label for="aluno-nome">Nome Completo</label>
+                <input type="text" id="aluno-nome" name="aluno-nome" required>
+            </div>
+            <div class="input-group">
+                <label for="aluno-email">Email</label>
+                <input type="email" id="aluno-email" name="aluno-email" required>
+            </div>
+            <div class="input-group">
+                <label for="aluno-senha">Senha Provisória</label>
+                <input type="password" id="aluno-senha" name="aluno-senha" required>
+            </div>
+
+            <button class="login-button" style="width: 100%; margin-top: 15px;" onclick="cadastrarAluno()">Salvar Aluno</button>
+            <button class="quiz-restart-btn" style="width: 100%; margin: 10px 0 0 0;" onclick="fecharModalAluno()">Cancelar</button>
+        </div>
+    </div>
+
+    <!-- JavaScript para esta página -->
+    <script src="adm_turma_detalhe.js"></script>
+</body>
+</html>

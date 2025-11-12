@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Conta - SAFEschool</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="body-feed">
+    <header class="cabecalho">
+        <h1 id="Nome">SAFEschool</h1>
+        <div id="menu-usuario" class="header-login"></div>
+    </header>
+
+    <main class="page-container" style="padding-top: 120px;">
+        <div class="page-header">
+            <h2 id="page-title">Minha Conta e Ficha Médica</h2>
+            <div class="header-buttons">
+                <a href="informacao.html" class="back-button">‹ Voltar ao Feed</a>
+            </div>
+        </div>
+
+        <section class="form-section">
+            <h3>Minha Ficha Médica</h3>
+            <p>Estas informações são confidenciais e só serão visíveis aos administradores da escola em caso de necessidade.</p>
+            
+            <form id="form-ficha">
+                <div class="input-group">
+                    <label for="ficha-alergia">Alergias (ex: Dipirona, Amendoim)</label>
+                    <textarea id="ficha-alergia" placeholder="Liste suas alergias, separadas por vírgula"></textarea>
+                </div>
+                <div class="input-group">
+                    <label for="ficha-remedio">Remédios de Uso Contínuo</label>
+                    <textarea id="ficha-remedio" placeholder="Liste os remédios que você toma regularmente"></textarea>
+                </div>
+                <div class="input-group">
+                    <label for="ficha-cronica">Doenças Crônicas (ex: Asma, Diabetes)</label>
+                    <textarea id="ficha-cronica" placeholder="Liste suas condições crônicas"></textarea>
+                </div>
+                <div class="input-group">
+                    <label for="ficha-bloco">Bloco / Sala Principal</label>
+                    <input type="text" id="ficha-bloco" placeholder="Ex: Bloco B, Sala 102">
+                </div>
+
+                <p id="ficha-mensagem" class="message"></p>
+
+                <button type="submit" class="login-button">Salvar Ficha Médica</button>
+                <button type="button" id="btn-limpar-ficha" class="quiz-restart-btn button-danger">Limpar Ficha</button>
+            </form>
+        </section>
+
+        <section class="form-section">
+            <h3>Meus Dados da Conta</h3>
+            
+            <form id="form-conta">
+                <div class="input-group">
+                    <label for="conta-email">Email</label>
+                    <input type="email" id="conta-email">
+                </div>
+                <div class="input-group">
+                    <label for="conta-senha">Nova Senha</label>
+                    <input type="password" id="conta-senha" placeholder="Deixe em branco para não alterar">
+                </div>
+                <div class="input-group">
+                    <label for="conta-senha-confirma">Confirmar Nova Senha</label>
+                    <input type="password" id="conta-senha-confirma" placeholder="Repita a nova senha">
+                </div>
+
+                <p id="conta-mensagem" class="message"></p>
+
+                <button type="submit" class="login-button">Atualizar Meus Dados</button>
+            </form>
+        </section>
+    </main>
+    
+    <script src="informacao.js"></script>
+    <script src="aluno_perfil.js"></script>
+</body>
+</html>

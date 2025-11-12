@@ -1,0 +1,104 @@
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel ADM - Turmas</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .page-container {
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .page-header h2 {
+            font-family: "Belleza", sans-serif;
+            color: #1B0071;
+        }
+        .turma-card {
+            background-color: #f0fafa;
+            border: 1px solid #00B6BC;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.2rem;
+            color: #1B0071;
+            font-weight: bold;
+        }
+        .turma-card a {
+            background-color: #1B0071;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; 
+            left: 0;
+            width: 100%; 
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 400px;
+        }
+    </style>
+</head>
+<body class="body-feed">
+
+    <header class="cabecalho">
+        <h1 id="Nome">SAFEschool</h1>
+        <div class="header-login">
+            <a href="#" onclick="logout()">Sair</a>
+        </div>
+    </header>
+
+    <main class="page-container" style="padding-top: 120px;">
+        <div class="page-header">
+            <h2>Gerenciar Turmas</h2>
+            <button class="quiz-button" onclick="abrirModal()">+ Cadastrar Turma</button>
+        </div>
+        
+        <p id="loading-turmas">Carregando turmas...</p>
+
+        <div id="turmas-lista"></div>
+    </main>
+
+    <div class="modal-overlay" id="turma-modal">
+        <div class="modal-content">
+            <h3>Cadastrar Nova Turma</h3>
+            <div class="input-group" style="margin-top: 20px;">
+                <label for="turma-ano">Ano (Ex: 9º Ano)</label>
+                <input type="text" id="turma-ano" name="turma-ano" required>
+            </div>
+            <div class="input-group">
+                <label for="turma-turno">Turno (Ex: Manhã)</label>
+                <input type="text" id="turma-turno" name="turma-turno" required>
+            </div>
+            <p id="modal-erro" style="color: red; font-size: 0.9rem;"></p>
+            <button classimg="login-button" style="width: 100%; margin-top: 15px;" onclick="cadastrarTurma()">Salvar Turma</button>
+            <button class="quiz-restart-btn" style="width: 100%; margin: 10px 0 0 0;" onclick="fecharModal()">Cancelar</button>
+        </div>
+    </div>
+
+    <script src="adm_turmas.js"></script>
+</body>
+</html>
